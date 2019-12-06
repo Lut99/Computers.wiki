@@ -3,7 +3,7 @@ The roadmap for the Computer simulation is long, and involves a lot of work. See
 ## Version 1.0
 For 1.0, the main goal is to have the essential hardware part up and running, and to be able to compute simple operations in a limit instruction set.
 
-Done?  | Second Header
+Done?  | Task
 ------ | -------------
 No     | Create the basic Memory
 No     | Create the basic CPU
