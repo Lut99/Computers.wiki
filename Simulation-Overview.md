@@ -1,4 +1,3 @@
-# Simulation Overview
 The simulation part of the Computer project involves four major layers that work together:
 1) The Hardware
 2) Chaos Assembly (instruction sets)
