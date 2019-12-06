@@ -11,3 +11,12 @@ No     | Create the basic Bios (EEPROM loading, hardware separate execution, thr
 No     | Create an Instruction Set
 No     | Create the first CPU
 No     | Create the Chaos Assembly compiler
+
+## Future Work
+Things that aren't on the roadmap now, but I do want to add are:
+- GreeC Programming Language
+- Athena OS
+- Multiple computers, one simulation
+- CPU Instruction pre-fetch (hardware thread(s))
+- Visual Interface / Graphics cards
+- Network cards
