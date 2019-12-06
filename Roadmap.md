@@ -7,8 +7,8 @@ Done?  | Task
 ------ | -------------
 Yes    | Create HardwareComponent baseclass
 Yes    | Create the basic Memory
+No     | Create the basic Bios (EEPROM loading, hardware separate execution, thread sleep status, memory access)
 No     | Create the basic CPU
-No     | Create the basic Bios (EEPROM loading, hardware separate execution, thread sleep status)
 No     | Create an Instruction Set
 No     | Create the first CPU
 No     | Create simple world (dumb scheduling, one execution thread, one hardware thread, output to terminal)
