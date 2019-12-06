@@ -5,12 +5,13 @@ For 1.0, the main goal is to have the essential hardware part up and running, an
 
 Done?  | Task
 ------ | -------------
-No     | Create the basic Memory
+Yes    | Create HardwareComponent baseclass
+Yes    | Create the basic Memory
 No     | Create the basic CPU
 No     | Create the basic Bios (EEPROM loading, hardware separate execution, thread sleep status)
 No     | Create an Instruction Set
 No     | Create the first CPU
-No     | Create the Chaos Assembly compiler
+No     | Create simple world (dumb scheduling, one execution thread, one hardware thread, output to terminal)
 
 ## Future Work
 Things that aren't on the roadmap now, but I do want to add are:
