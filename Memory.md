@@ -1,0 +1,7 @@
+The Memory is the single most important Hardware Component. It stores data more-long term (but still temporarily) when compared to the registers, and, more importantly, it also stores the code for execution.
+
+## Memory Blocks
+To avoid having large chunks of continues memory in use in the real computer's memory, the memory is partitioned into blocks of 1024 bytes (1 KB). Each such block is then stored as pointer, to make the operation fast but still partionable. For the user, this usually has very little effect, except that cache-wise it might be more useful to try and keep the data stored in one block, and that the total memory size must always be a multiple of the block size.
+
+## Hardware Concurrency
+Like any other Hardware Component, the Memory makes use of Hardware Concurrency. This means that, if called via the Computer, the memory calls are delayed and instead called from the Hardware thread. Even though this causes slight overall overhead, it results in the ability to paralellize more accurately for multiple computers. Do note that the instruction fetch calls upon the memory directly, but causes faster overall instruction fetching. Later on, this might be put on the Hardware Thread as well.
