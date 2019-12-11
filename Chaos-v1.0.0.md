@@ -1,5 +1,7 @@
 The Chaos v1.0.0 Instruction Set is the first ever instruction set that runs on in the simulation. It features basic binary operations and memory operations, and creates therefore the simplest and easiest instruction set.
 
+This instruction set's string identifier is: ```1_0_0```.
+
 ## Instruction Description
 ### Binary operations
 The Chaos v1.0.0 Instruction Set features the following binary operations:
