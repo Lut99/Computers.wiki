@@ -29,6 +29,7 @@ Just as with binary operations, MEM_WRITE can also use values from the previous 
 ### Miscellaneous
 Finally, there is one instruction that doesn't fall in either category:
 - The OUT-instruction is a bit of a hack, as it output the value of a register to the C++ stdout. Is useful for testing, though.
+- The END-instruction shuts the computer down.
 
 ## Instruction Syntax
 Each instruction has a binary syntax, that is explained here.
@@ -42,7 +43,7 @@ While the syntax of REG_CPY very closely mimics the syntax of binary operations 
 The MEM_READ and MEM_WRITE instructions have similar syntaxes. The first value, given as char, represents the register in which the address is stored of the to be accessed memory address. For MEM_READ, that is all, as the result register must be specified in the following operation. For MEM_WRITE, then follows a char with the given register.
 
 ### Miscellaneous
-Finally, the OUT-instruction is a little special, as it only takes one char, namely the register which is prints to the output. It too can use instant memory reading to display the value of the last MEM_READ call.
+The OUT-instruction is a little special, as it only takes one char, namely the register which is prints to the output. It too can use instant memory reading to display the value of the last MEM_READ call. Finally, there is also the END instruction, which takes no arguments.
 
 ## Assembly Syntax
 Each instruction also has a readable, Chaos Assembly Language counterpart.
@@ -53,4 +54,4 @@ Note that an explicit MEM_READ will be expanded to a MEM_READ and a MEM_REAP, wh
 ### Registry operations
 While the syntax of the REG_CPY is the same as binary and memory operations (except that ```<regX``` is not supported), the syntax of REG_SET is very different. Instead of a second register, either a number or hexadecimal value (0x...) must be typed to indicate a constant. When choosing the latter, any non-specified bits are set to 0. This means that, for example, 0xFF would expand to 0x000000FF, as the registers are 64-bit.
 ### Miscellaneous
-The OUT instruction has a simply syntax, as only one register is required. Just as with binary and memory operations, it supports the ```<regX``` syntax to display memory values.
+The OUT instruction has a simply syntax, as only one register is required. Just as with binary and memory operations, it supports the ```<regX``` syntax to display memory values. The END instruction has no arguments, just it's alphabetical ID.
