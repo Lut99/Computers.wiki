@@ -9,9 +9,9 @@ The Chaos v1.0.0 Instruction Set features the following binary operations:
 - The SUB-instruction subtracts two values.
 - The MULT-instruction multiplies two values.
 - The DIV-instruction divides two values.
-- The SHFTL-instruction performs a left-shift on a byte.
-- The SHFTR-instruction performs a (logical) right-shift on a byte.
-- The SHFTRA-instruction performs a (argithmic) right-shirt on a byte.
+- The SHFL-instruction performs a left-shift on a byte.
+- The SHFR-instruction performs a (logical) right-shift on a byte.
+- The SHFRA-instruction performs a (argithmic) right-shirt on a byte.
 Any of these operations work on register or constant values. However, they can also replace the REAP-call from the memory instructions (see below) and therefore speedup one memory operation.
 
 ### Register operations
@@ -36,14 +36,36 @@ Each instruction has a binary syntax, that is explained here.
 ### Binary operations
 Every binary instruction follows the same syntax, as each of them requires two values to operate. These values are stored in two registers, which are indicated by two chars. The first register specified is the 'source'-register, in which the result is also stored. It is also the value that would precede the operator, e.g., the to-be-shifted byte in a shift-operation. The second register is the 'value'-register, which is the value that would follow the operator. If this value is -1, however, than the 'value'-register is replaced by the value returned by the most recent memory operation.
 
+The Binary operations have the following binary identifiers:
+- ADD-instruction: ```0x00```
+- SUB-instruction: ```0x01```
+- MULT-instruction: ```0x02```
+- DIV-instruction: ```0x03```
+- SHFL-instruction: ```0x04```
+- SHFR-instruction: ```0x05```
+- SHFRA-instruction: ```0x06```
+
 ### Register operations
 While the syntax of REG_CPY very closely mimics the syntax of binary operations (except that is has no support for instant memory reading), the REG_SET has it's own syntax. First is the char specifying what register to set, and then there is a long (8 chars) specifying the value new value.
+
+The register operations have the following binary identifiers:
+- REG_SET-instruction: ```0x07```
+- REG_CPY-instruction: ```0x08```
 
 ### Memory operations
 The MEM_READ and MEM_WRITE instructions have similar syntaxes. The first value, given as char, represents the register in which the address is stored of the to be accessed memory address. For MEM_READ, that is all, as the result register must be specified in the following operation. For MEM_WRITE, then follows a char with the given register.
 
+The memory operations have the following binary identifiers:
+- MEM_READ-instruction: ```0x09```
+- MEM_WRITE-instruction: ```0x0A```
+- MEM_REAP-instruction: ```0x0B```
+
 ### Miscellaneous
 The OUT-instruction is a little special, as it only takes one char, namely the register which is prints to the output. It too can use instant memory reading to display the value of the last MEM_READ call. Finally, there is also the END instruction, which takes no arguments.
+
+The miscellaneous instructions have the following binary identifiers:
+- OUT-instruction: ```0x0C```
+- END-instruction: ```0x0D```
 
 ## Assembly Syntax
 Each instruction also has a readable, Chaos Assembly Language counterpart.
