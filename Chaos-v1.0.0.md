@@ -36,35 +36,36 @@ Each instruction has a binary syntax, that is explained here.
 ### Binary operations
 Every binary instruction follows the same syntax, as each of them requires two values to operate. These values are stored in two registers, which are indicated by two chars. The first register specified is the 'source'-register, in which the result is also stored. It is also the value that would precede the operator, e.g., the to-be-shifted byte in a shift-operation. The second register is the 'value'-register, which is the value that would follow the operator. If this value is -1, however, than the 'value'-register is replaced by the value returned by the most recent memory operation.
 
-The Binary operations have the following binary identifiers:
-- ADD-instruction: ```0x00```
-- SUB-instruction: ```0x01```
-- MULT-instruction: ```0x02```
-- DIV-instruction: ```0x03```
-- SHFL-instruction: ```0x04```
-- SHFR-instruction: ```0x05```
-- SHFRA-instruction: ```0x06```
+The Binary operations have the following binary syntax:
+- ADD-instruction: ```0x00 <1/dest_reg> <1/value_reg>```
+- SUB-instruction: ```0x01 <1/dest_reg> <1/value_reg>```
+- MULT-instruction: ```0x02 <1/dest_reg> <1/value_reg>```
+- DIV-instruction: ```0x03 <1/dest_reg> <1/value_reg>```
+- SHFL-instruction: ```0x04 <1/dest_reg> <1/value_reg>```
+- SHFR-instruction: ```0x05 <1/dest_reg> <1/value_reg>```
+- SHFRA-instruction: ```0x06 <1/dest_reg> <1/value_reg>```
+Constant binary numbers are, well, constant, and others are specified by <>. Before the slash indicates the number of bytes, and after is a very brief reminder of what it does.
 
 ### Register operations
 While the syntax of REG_CPY very closely mimics the syntax of binary operations (except that is has no support for instant memory reading), the REG_SET has it's own syntax. First is the char specifying what register to set, and then there is a long (8 chars) specifying the value new value.
 
 The register operations have the following binary identifiers:
-- REG_SET-instruction: ```0x07```
-- REG_CPY-instruction: ```0x08```
+- REG_SET-instruction: ```0x07 <1/dest_reg> <8/constant>```
+- REG_CPY-instruction: ```0x08 <1/dest_reg> <1/value_reg>```
 
 ### Memory operations
-The MEM_READ and MEM_WRITE instructions have similar syntaxes. The first value, given as char, represents the register in which the address is stored of the to be accessed memory address. For MEM_READ, that is all, as the result register must be specified in the following operation. For MEM_WRITE, then follows a char with the given register.
+The MEM_READ and MEM_WRITE instructions have similar syntaxes. The first value, given as char, represents the register in which the address is stored of the to be accessed memory address. For MEM_READ, that is all, as the result register must be specified in the following operation. For MEM_WRITE, then follows a char with the given register. The MEM_READ instruction 
 
 The memory operations have the following binary identifiers:
-- MEM_READ-instruction: ```0x09```
-- MEM_WRITE-instruction: ```0x0A```
-- MEM_REAP-instruction: ```0x0B```
+- MEM_READ-instruction: ```0x09 <1/addr_reg>```
+- MEM_WRITE-instruction: ```0x0A <1/dest_addr_reg> <1/value_reg>```
+- MEM_REAP-instruction: ```0x0B <1/dest_reg>```
 
 ### Miscellaneous
 The OUT-instruction is a little special, as it only takes one char, namely the register which is prints to the output. It too can use instant memory reading to display the value of the last MEM_READ call. Finally, there is also the END instruction, which takes no arguments.
 
 The miscellaneous instructions have the following binary identifiers:
-- OUT-instruction: ```0x0C```
+- OUT-instruction: ```0x0C <1/value_reg>```
 - END-instruction: ```0x0D```
 
 ## Assembly Syntax
