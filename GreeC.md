@@ -4,4 +4,4 @@ GreeC evolves over time as more will be necessary, which results into multiple s
 
 The GreeC compiler (```spartan```) is build very modular, and so the language can easily be compiled to different backends. It also features custom scanners and parsers, to allow for more efficient and more specific error handling and scanning and parsing.
 
-For language definitions, see the correct page in the sidebar. Note that these pages also contain the AST definitions for the spartan compiler.
+For language definitions, see the PDFs in the definitions/ folder in the root of the git.
