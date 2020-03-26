@@ -1,5 +1,0 @@
-The second layer in the Computer Simulation model is Chaos Assembly. This is a way of describing operations that can be executed on the simulation, in multiple different sets. To this end, something called Instruction Sets have been developed. See it's respective Wiki page for more information.
-
-The Chaos Assembly Language is only a few steps above the actual assembly code, in the sense that it can be translated to it 1:1. The only difference is that binary information has been translated to readable text, but other than that, it functions exactly the same. See the Wiki page for a particular Wiki page to find the target Instruction Set's syntax.
-
-To let the language work, a simple compiler exists that can translate the Language to the actual assembly. Likewise, because the languages are so alike, there is a decompiler available to translate binary code to the readable language. See the page about the Compiler for more information.
