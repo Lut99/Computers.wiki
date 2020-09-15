@@ -1,4 +1,17 @@
-This page is about the Hardware Emulation within the simulation. To this end, there are three components the hardware calls upon, with different types of PCI devices to support them. Additionally, there is a fourth, invisible component: the simulated Computer itself, which functions as a Bios.
+The simulation emulates custom hardware, which is used to allow the computer to run instructions in a simulated but realistic manner. First, there is the Computer itself, which functions as the BIOS and motherboard in this simulation. On this motherboard, we have several components, of which there is at least a CPU, a hard drive and a memory bank. These components talk to each other using one or more simplified system busses which are the communication channels between the modules.
+
+In terms of simulation, all of these are simulated on two threads: first, there is the CPU- slash Main- slash Software-thread, on which the CPU lives. The other modules are all handled by the second, the Hardware thread, to simulate the CPU waiting for hardware to do stuff. The Software thread runs at the clockspeed of the CPU, executing one instruction per cycle and sleeping otherwise. The Hardware thread, on the other hand, runs uncapped, allowing the hardware to be much faster in many cases. 
+
+Note that the BIOS lives on neither, as that is the part that instantiates the threads and prepares the computer to begin execution (including loading the EEPROM or similar), and therefore runs outside of the threads.
+
+The following (types of) components are currently supported in the Simulation:
+ - BIOS / Computer
+ - CPU
+ - Random-Access Memory Bank
+ - IO Modules
+ - Extension Modules
+
+(Below is old)
 
 ## 0. Computer
 In the C++ code, this is the class that binds the Computer together. It holds slots for various types of CPUs, memory and hard disks, and can attach to any number of PCI devices. Additionally, it also holds the important function of initializing all components, which includes reserving memory in the real-world OS, and loads the EEPROM into memory upon booting. Finally, the Computer functions as gate between the real world and the simulated computer; it is what lets the hardware run concurrent to the execution of the code, and handles the scheduling in detail. For the detailed description of operations, see the Computer page.
