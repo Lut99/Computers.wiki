@@ -1,3 +1,13 @@
+The Computer-class functions as the base part of the hardware simulation, and is therefore the root of the tree of hardware components. Most interestingly, it instantiates the computer when booted (by loading the EEPROM) and then facilitates communication between the Software Thread(s) and the Hardware Thread.
+
+A description of all its functionality, in detail, can be found below.
+
+## Computer Instantiation
+The first job (both conceptually and chronologically) for the Computer is to instantiate the computer by loading its EEPROM. In real-life computers, the EEPROM would contain some sort of Bios, which might instantiate hardware and choose a disk to start-up from, which it then does. This loading is simply done by finding the bios.eeprom file in the Computer's folder, and loading every byte of that to the first addresses of the Computer's memory. Then, it starts execution by pointing the CPU's instruction pointer and letting it do its thing.
+
+
+// Below is old.
+
 The Computer-class is the very basic part of a simulated computer. Below is described how it should work.
 
 ## 1. Component Overview
