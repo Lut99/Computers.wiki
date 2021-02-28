@@ -19,14 +19,8 @@ Instructions in Atom are thus indicated by three opcodes, one of one byte and tw
  - ```0x05```: A 64-bit number representing an address in memory. The processor assumes that half a word is addressed, and thus performs its operation on 4 bytes starting at the given address.
  - ```0x06```: A 64-bit number representing an address in memory. The processor assumes that a quarter word is addressed, and thus performs its operation on 2 bytes starting at the given address.
  - ```0x07```: A 64-bit number representing an address in memory. The processor assumes that a single byte is addressed, and thus performs its operation on only the byte at the given address.
- - ```0x08```: Unused.
- - ```0x09```: Unused.
- - ```0x0A```: Unused.
- - ```0x0B```: Unused.
- - ```0x0C```: Unused.
- - ```0x0D```: Unused.
- - ```0x0E```: Unused.
- - ```0x0F```: Unused.
+
+where the values ```0x08``` - ```0x0F``` are unused.
 
 Note that not all argument types are applicable to each operation, and behaviour is undefined if the processor is given an incompatible match anyway. Also note that instructions that need to arguments, also need to extra opcode to specify the argument layout.
 
