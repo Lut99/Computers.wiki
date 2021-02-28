@@ -7,6 +7,8 @@ First, we describe the Assembly Language, after which we describe the byte-repre
 ## Assembly Language
 We will first describe the Assembly Language for Atom. The language exists of a series of instructions, each of which are translated pretty much directly to binary code by the assembler. This means that the sequence of instructions matters very much, not just in terms of order but also in terms of addresses. Since it's a stream of bytes, each instruction represents a certain number of bytes (see the 'Bytecode' section), which advanced the internal counter the moment the assembler parses and compiles them. This matters a lot when jumping around in the code.
 
+We will now go through all the statements and operations supported by this version of Atom. Note that there aren't that many explicit memory operations, as most things are done implicitly by choosing different arguments.
+
 ### Meta statements
 There are some statements that is not really used to execute code, but rather to facilitate that or to make life for the programmer easier.
 
@@ -16,7 +18,7 @@ The second of the meta statements are the ```.data```-instructions. These can be
 
 The final of the meta statements are simply comments. Comments can either be '#' (like most scripting languages), or the C-style '//' and '/* ... */'. Comments are ignored by the assembler, and thus mostly useful to you, the programmer.
 
-### Arguments
+### Argument expressions
 Atom instructions often support different argument layouts, like most CISC-architectures. We will now give a full list of arguments that can be passed to Atom instructions, where we first give a regular expression on how the assembler recognises them, and then we give a description of that argument type:
  - ```/^[0-9]+U?$/```: An integer constant. Can be any value represented by a 64-bit unsigned number. Can be used whenever a ```<CONST>``` is allowed.
  - ```/^(-)[0-9]+S$/```: An integer constant. Can be any value represented by a 64-bit signed number. Can be used whenever a ```<CONST>``` is allowed.
@@ -49,11 +51,20 @@ The first kind of operations that the Atom instruction set supports are arguably
  - ```.lnot <REG|ADDR> <CONST|REG|ADDR>```: Performs the logical NOT the two values given. The result is stored in the register or behind the memory address given as first argument.
  - ```.lxor <REG|ADDR> <CONST|REG|ADDR>```: Performs the logical XOR the two values given. The result is stored in the register or behind the memory address given as first argument.
 
-### Memory operations
-
+### Control-flow operations
+Another very important group of instructions are the operations concerning themselves with the control flow of the program. Again, we give a full list, where we first define the keyword and then the arguments allowed:
+ - ```.cmp <CONST|REG|ADDR> <CONST|REG|ADDR>```: Compares two given values, and sets processor flags appropriately so that there may be jumped on them.
+ - ```.jmp <ADDR>```: Always jumps to the given location in memory and resumes execution there.
+ - ```.jeq <ADDR>```: If the most recent ```.cmp```-instruction set the flags such that the two values are equal, then this jumps to the given address in memory.
+ - ```.jne <ADDR>```: If the most recent ```.cmp```-instruction set the flags such that the two values are _not_ equal, then this jumps to the given address in memory.
+ - ```.jgt <ADDR>```: If the most recent ```.cmp```-instruction set the flags such that the first value is greater than the second, then this jumps to the given address in memory.
+ - ```.jge <ADDR>```: If the most recent ```.cmp```-instruction set the flags such that the first value is greater than or equal to the second, then this jumps to the given address in memory.
+ - ```.jlt <ADDR>```: If the most recent ```.cmp```-instruction set the flags such that the first value is greater than the second, then this jumps to the given address in memory.
+ - ```.jle <ADDR>```: If the most recent ```.cmp```-instruction set the flags such that the first value is greater than or equal to the second, then this jumps to the given address in memory.
 
 ### Miscellaneous operations
-
+The final group of instructions are miscellaneous operations, that perform a wide variety of important tasks:
+ - ```.set <REG|ADDR> <CONST|REG|ADDR>```: Depending on the arguments given, either loads a register with the given constant value, performs register-to-register copy, loads bytes from memory into the given register, sets a memory location to a given constant, writes a register to memory or performs memory-to-memory copy.
 
 ## Bytecode
 Instructions in Atom are thus indicated by three opcodes, one of one byte and two of half a byte, and then the correct number of bytes that list the argument values of each instruction. Like with the Assembly, we'll first discuss the layout of the arguments and how the processor distinguishes between them before we describe the instructions themselves.
