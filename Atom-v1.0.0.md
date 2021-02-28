@@ -2,15 +2,20 @@ Although the Chaos assembly language was meant to be the first language to run o
 
 Atom is designed to be a simple, yet powerful instruction set focused on high-performance in our simulation. In particular, it's designed as a hybrid between a RISC and a CISC: provide the basic instruction set, but provide optimised instructions when needed. It is also designed with running an operating system in mind, and thus provides some extra functionality for OS security and support.
 
-The current version of the instruction set is described below. For old versions, refer to our [archive]().
+First, we describe the Assembly Language, after which we describe the byte-representation of that language. Note that this contains only the instruction set and language for the current version; and since the versions are not guaranteed to be backwards compatible, we always recommend to check our [archive]() for your specific Atom version.
 
-## General
-Since Atom is a hybrid between RISC and CISC, it is designed with only basic operations in mind but optimisations (i.e., directly-implemented functions) that are available as extra extensions. Additionally, like CISC operations, it also supports different kind of arguments for each function so that some basic things like memory indexing or constant loading are abstracted and optimised away.
+## Assembly Language
+We will first describe the Assembly Language for Atom.
 
-The instruction set is designed for use on 64-bit word machines, so it expects that its constants, registers and addresses are all that many bytes.
+### Arguments
+Atom instructions often support different argument layouts, like most CISC-architectures. The list that Atom supports from an assembly point of view is:
+ - 
+
+## Bytecode
+Instructions in Atom are thus indicated by three opcodes, one of one byte and two of half a byte, and then the correct number of bytes that list the argument values of each instruction. Like with the Assembly, we'll first discuss the layout of the arguments and how the processor distinguishes between them before we describe the instructions themselves.
 
 ### Instruction arguments
-Instructions in Atom are thus indicated by three opcodes, one of one byte and two of half a byte. The first opcode defines the instruction that is executed, where as the other byte specifies the layout of up to two arguments. Either argument can be any of the following list of argument types, where the hex-code indicates their value in the 4-bit opcode:
+ The first opcode defines the instruction that is executed, where as the other byte specifies the layout of up to two arguments. Either argument can be any of the following list of argument types, where the hex-code indicates their value in the 4-bit opcode:
  - ```0x00```: Nothing, i.e., no argument given. Can never occur on only the first of the two argument opcodes, but can occur on just the second for single-argument operations.
  - ```0x01```: A 64-bit constant. The operation determines what kind of constant this is (most notably, signed/unsigned and integer or floating-point).
  - ```0x02```: An 8-bit number representing the register to write to / read from. Only the last four bits are used, where the first four indicate how many words to access in the register: ```0x10``` would mean only the last byte, ```0x20``` only the last two, ```0x40``` only the last four and ```0x80``` the entire register.
@@ -22,9 +27,7 @@ Instructions in Atom are thus indicated by three opcodes, one of one byte and tw
 
 where the values ```0x08``` - ```0x0F``` are unused.
 
-Note that not all argument types are applicable to each operation, and behaviour is undefined if the processor is given an incompatible match anyway. Also note that instructions that need to arguments, also need to extra opcode to specify the argument layout.
-
-We will now give a full description of all the individual instructions supported by Atom.
+Note that not all argument types are applicable to each operation, and behaviour is undefined if the processor is given an incompatible match anyway. Also note that instructions that need no arguments, also need no extra opcode to specify the argument layout.
 
 ## Basic arithmetic
 The first function of any instruction set is to perform the essential arithmetic operations that allow computing to happen. The most basic set of integer instructions that Atom supports are addition, subtraction, multiplication, and division, each with a counterpart for floating-point arithmetic.
